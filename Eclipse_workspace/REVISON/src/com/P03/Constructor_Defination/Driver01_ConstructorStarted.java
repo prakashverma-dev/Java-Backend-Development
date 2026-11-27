@@ -63,8 +63,8 @@ Instance Variables or Class Attributes accessible to all members of the class.
 Note1 : While running code, JVM calls only the classes which having the 'main' method inside as entry point of program execution. We can keeep JVM calling in seperate class as 'Driver' Class for only calling.
 
 Note2 : In Java, We can provide inputs to a method via three ways -
-	a) Via method calling using local variables
-	b) Via Object creation using 'instance variables'
+	a) Via method calling using local variables i.e using normal method for same. 
+	b) Via Object creation using 'instance variables' i.e using Constructor method for same.
 	c) Via command Line Arguments or Scanner Class object.
 	
 Note3: While defining the parameters for methods we can use same variabels names from Class as well as Different -

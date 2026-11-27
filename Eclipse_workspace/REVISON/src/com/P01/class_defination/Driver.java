@@ -3,6 +3,42 @@ package com.P01.class_defination;
 
 
 /*
+ 
+  Java is 'Object Oriented Programming' Language. Everything around us is Object in Java Language. Ex: Table,Pen, Human, Car, Tree, Bike, Bottle, Pencil, Dog, Charger, Mobile, Mouse etc.
+  
+  In Java, Every object must have some 'Properties' and its 'Behavior' i.e actions. 
+  
+  Properties of a Person : height, color, region, name, age etc.
+  Behavior or action of a Person : Can sing, dance, talk, walk, code etc.
+  
+  
+  As we understood, In Java everything is Object, then it comes how do we create object in java, To Create object In Java, We need to First Create Class for it -
+  
+  
+ # Class :  A class acts or serves as a blueprint for 'objects', Where we define fields (variables), methods, constructors, and nested classes. Executable code, such as printing to the console, must reside inside a block of code that the Java Virtual Machine (JVM) knows when to run.
+ 
+
+In Simple,  In Java Object-Oriented Programming (OOP), a class is a logical blueprint or template, while an object is a real, physical instance created from that blueprint.
+ 
+  JVM creates object, which get created inside the HEAP memory inside the JVM.
+ 
+ Note : System.out.println(); you can not use directly inside Java Class, because Java only allows declarations inside the Class Body {} not executable any statements directly inside a class.
+ 
+ 
+ # To create a calculator accepts two inputs i.e firstNum and secondNum to perform the sum of two Numbers, We can design or implement or achieve this using three ways -
+ 
+ a) using Normal Method Inside Class with Local Variables of the method.
+ b) using Constructor method i.e OOPs ways using Instance Variables of the class.
+ c) using Command Line arguments to supply input directly inside the 'main' method args array.
+ 
+ 
+ 
+
+ 
+ 
+
+
+
 
 1. How to create a Class In Java :-
 
@@ -42,22 +78,6 @@ package com.P01.class_defination;
  
  
  
- 4. Types of Variables by Scope in Java  : -
- 
- Based on where a variable is declared and how it is stored in memory, Java defines Variables based on scope in three categories -
- 
- a) Local Variables : A variable defined within a block, method, or constructor is referred to as a local variable. 
-
-The Local variable is created at the time of declaration and destroyed when the function completes its execution.
-The scope of local variables exists only within the block in which they are declared. Means local variable can not accesible outside of its scope.
-
-Note : Before using local variables, It must be initialize with a value within its scope. As It doesnt hold any default values of datatypes.It only applcable for Instance variables and static Variables.
- 
- 
- b) Instance variable :
- 
- 
- d) static Variable :
 
 
 
@@ -78,24 +98,6 @@ Note : Before using local variables, It must be initialize with a value within i
 //}
 
 
-class Employee {
-	
-   // Instance variable (unique to each Employee object)
-   String employeeName; 
 
-   // Static variable (shared across all Employee objects)
-   static String companyName = "TechCorp"; 
 
-   public void calculateBonus() {
-       // Local variable (exists only inside this method)
-       double bonus = 500.0; 
-       System.out.println(employeeName + " gets a bonus of " + bonus);
-   }
-}
-public class Driver {
 
-	public static void main(String[] args) {
-
-	}
-
-}

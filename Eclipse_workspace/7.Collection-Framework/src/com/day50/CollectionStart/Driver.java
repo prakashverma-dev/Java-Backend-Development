@@ -16,10 +16,13 @@ import java.util.ArrayList;
  It is used to group to similar data type.
  IT is used to easy to access and process the stored data.
  We will use array when we know size of the data.
+ Array we will use when we know size of input beforehand.
+ 
  
  Array Limitation : -
  
  Array is fixed in size (limitation) --> size is decided at the time of compilation.
+ You can not add items in run-time in Array.
  size is need to decied before the compilation of code (array limitation)
  If data size is matters i.e get varies/changed --> Array is not right data type.
  Array is static in nature by default.
@@ -33,7 +36,7 @@ import java.util.ArrayList;
  
  # List : -  Allow Duplicates, Insertion and read will be Ordered, Allow multiple nulls.
  
-	 a) ArrayList
+	 a) ArrayList : Flexible in size 
 	 b) LinkedList
  
  
@@ -52,8 +55,8 @@ public class Driver {
 		
 		//1. storing price i.e data : container or box which holds integer value-
 		int price[] = {500, 60, 5000, 2334, 2323, 454, 20, 8000, 323, 123}; // stored in HEAP(memory)
-		int price1[] = new int[10]; // It can hold max 100 price only --> fixed in size
-		                            // when we want to change --> you need to recreate
+		int price1[] = new int[10]; // It can hold max 10 price only --> fixed in size and during runtime we can not change
+		                            // If you have 12 prices and then when we want to change --> you need to recreate
 		
 		
 		//2. Process : find the price value above 1000 -
