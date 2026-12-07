@@ -1,6 +1,9 @@
 package day50.nov23.CollectionStart;
 
+import java.util.AbstractSequentialList;
 import java.util.ArrayList;
+import java.util.Deque;
+import java.util.List;
 
 /*
  * 
@@ -75,6 +78,13 @@ Memory (HEAP, STack) : Temporary area to store data. After we close our applicat
  Map Interface
  
  
+ 
+ Note : a class can implements multiple interfaces as well. Ex: LinkedList class which implements the 'List Interface', 'Dequeue Interface' and 'Queue Interface' -
+ 
+ public class LinkedList<E> implements List<E>, Deque<E>, Cloneable{  // Here Cloneable is also an Interface.
+ 
+ 
+ }
  
  
  # List Interface : - List  Allow to stores Duplicates data and Ordered Data i.e Insertion and read will be Ordered.
