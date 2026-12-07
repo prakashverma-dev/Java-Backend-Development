@@ -1,4 +1,4 @@
-package com.day51.CollectionStart1;
+package day51.nov25.CollectionStart1;
 
 import java.util.ArrayList;
 
@@ -10,12 +10,40 @@ import java.util.ArrayList;
  
  
  				   			 Set(No Duplicate and No Order) : We will maintain the uniqueness.
- 			
+
+ # List Interface : Whenever we have to store duplicates data to store, We choose any Class from List Interface.
+ 	
+ 	 Example :i.	Store the customers names who did not place an order.(Uniqueness in name is not required names from other city could be same e.g - Aman from Delhi, Aman from Banaglore)
+  
+  Hence, I want to store duplicates or want to maintain the order of insertion.
+  
+  We will go for the List Interface implemented class i.e LinkedList or ArrayList.
+  
+  800 Learners want to store ---> Make a List (allow us to Duplicates names and In order insertion).
+  
+  
+  Maintained The Order Means : Stored the First --> Read the First.
+  
+  ii. Stores the city name from where we got an orders
+ 
+ 
+ 
+ 
+ 
+ # Set Interface : It is all about data Uniqueness. i.e No Duplicates Data allowed to stored in Set Interface and No Order.
+ 
+ 
+ 
  
  # ArrayList : -
  
- Array(fix in size) --> Static Array  --> We can not change the size of array once it is declared.
- ArrayList --> Dynamic Array
+ 
+ 
+ Disadvantage of Array : Fix in Size (We can not change the size of an array once it is declared).
+ int products[] = new int[10]; // it can hold max 10 products only. If you have 12 products then neeed to re-declare with its size.
+ 
+ Array(fix in size) --> Static Array 
+ ArrayList --> Dynamic Array(Do not need to worrry about the size or capacity of It, It automactically get doubled when size gets full)
  			   Data can be added in run-time. e.g : Command line Arguments
  			   ArrayList will increase the capacity by 50% in compare with previous size of ArrayList when once size is full.
  			   

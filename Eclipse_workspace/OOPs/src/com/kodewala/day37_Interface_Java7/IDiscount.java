@@ -62,9 +62,9 @@ package com.kodewala.day37_Interface_Java7;
  * Interface doesnot have its own default constructor like class bydefault empty constructor. Hence not possible -> 		IDiscount disc = new IDiscount();
  * Interface can refer to all the child class. Hence -> IDiscount disc = new FlightBooking();
  * 
- * Class     <-------extends----------- Class
- * Interface <-------implements----------- Class
- * Interface <-------extends----------- Interface
+ * Class     <--------extends----------- Another Class or Child Class
+ * Interface <-------extends----------- Another Interface or Child Interface or Sub-Interface
+ * Interface <-------implements----------- Another Class or Child Class
  * 
  * Here, A class can extends another class and implements another Interface but a Interface can only extends another Interface.
  * 

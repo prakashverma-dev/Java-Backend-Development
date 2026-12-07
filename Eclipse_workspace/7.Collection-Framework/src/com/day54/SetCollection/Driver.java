@@ -26,13 +26,14 @@ import java.util.HashSet;
  
  Suppose, I want to add an element 
  
- Every Object of java, got the hashcode which is a integer(+ve or -ve).
+ Every Object of java, got the hashcode which is an integer(+ve or -ve).
  JVM generates the hashcode for each object and hashcode() method present in Object class.
  
  # A + B = C
  
- A(HashCode of an Object) --->
- B(Capacity of HashSet ) ---> fixed index
+ A(HashCode of an Object) and B(Capacity of HashSet ) are fixed ---> then fixed index
+ 
+ Either A or B changes, then index will also get changed.
  
  */
 

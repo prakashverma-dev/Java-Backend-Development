@@ -99,7 +99,7 @@ public interface IBooking {
 	 * Developed In 2020 
 	 * Product of MMT(Make of Trip)
 	 * */
-	public Booking book(); // public abstract void book();
+	public Booking book(); // public abstract Booking book();
 	public void cancelBooking();
 	public Booking checkStatus(); // we added our custom Datatype i.e Booking Object.
 	public SearchResult search();  // we added our custom Datatype i.e SearchResult Object.
