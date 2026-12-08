@@ -1,4 +1,4 @@
-package day50.nov23.CollectionStart;
+package day50_Nov23.ArrayDataStructure;
 /*
  
  #1) Array : Array is a Data Structure which stores a collection of similar type of Data or Homogenous Items.

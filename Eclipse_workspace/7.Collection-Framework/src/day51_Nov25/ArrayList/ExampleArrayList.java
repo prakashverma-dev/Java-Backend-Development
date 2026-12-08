@@ -1,15 +1,15 @@
-package day51.nov25.CollectionStart1;
+package day51_Nov25.ArrayList;
 
 import java.util.ArrayList;
 
-public class ParameterizedArrayList {
+public class ExampleArrayList {
 
 	public static void main(String[] args) {
 				
 		
-//		ii. Parameterized ArrayList Constructor : Suppose city size we assume is 100 (0 to 99th index alloted)
+//			Suppose city size we assume is 100 Initially, we define the ArrayList with 100 Capacity -
 			
-			ArrayList<String> city1 = new ArrayList<String>(100);
+			ArrayList<String> city1 = new ArrayList<String>(100); // 0 to 99th index alloted in HEAP memory.
 			
 			System.out.println("City size : "+city1.size());
 			
