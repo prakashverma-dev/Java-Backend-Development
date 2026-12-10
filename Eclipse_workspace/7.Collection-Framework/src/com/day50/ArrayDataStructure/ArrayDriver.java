@@ -1,4 +1,4 @@
-package day50_Nov23.ArrayDataStructure;
+package com.day50.ArrayDataStructure;
 /*
  
  #1) Array : Array is a Data Structure which stores a collection of similar type of Data or Homogenous Items.

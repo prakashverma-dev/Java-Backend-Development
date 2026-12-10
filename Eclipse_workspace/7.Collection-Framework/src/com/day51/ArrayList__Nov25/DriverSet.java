@@ -1,4 +1,4 @@
-package day51_Nov25.ArrayList;
+package com.day51.ArrayList__Nov25;
 
 import java.util.HashSet;
 import java.util.Set;

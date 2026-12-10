@@ -1,4 +1,4 @@
-package day59_Dec08.TreeSet;
+package com.day59.TreeSet_Dec08;
 
 
 
@@ -31,11 +31,14 @@ public class Product implements Comparable<Product> {
 	
 	String productName;
 	String productType;
+	float productPrice;
 	
-	public Product(String productName, String productType) {
+	public Product(String productName, String productType, float productPrice ) {
+		
 		super();
 		this.productName = productName;
 		this.productType = productType;
+		this.productPrice = productPrice;
 	}
 	
 	
@@ -46,8 +49,8 @@ public class Product implements Comparable<Product> {
 		
 		int result = this.productName.compareTo(obj.productName);
 		
-		System.out.println(this.productName + " compares with "+ obj.productName);
-		System.out.println("result : "+result); //After comparision at each Steps in Tree Set --> result
+//		System.out.println(this.productName + " compares with "+ obj.productName);
+//		System.out.println("result : "+result); //After comparision at each Steps in Tree Set --> result
 		
 		//Comaprion with second field, when first fields get equal -
 		if(result == 0) {

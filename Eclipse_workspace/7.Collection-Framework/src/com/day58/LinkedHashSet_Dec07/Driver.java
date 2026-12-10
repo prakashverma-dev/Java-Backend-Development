@@ -1,4 +1,4 @@
-package day58.dec07.LinkedHashSet;
+package com.day58.LinkedHashSet_Dec07;
 
 import java.util.HashSet;
 import java.util.LinkedHashSet;
@@ -17,6 +17,8 @@ Requirement : TO store unique element and maintain order of Insertion Order, we 
 
 All functionality will be same.(LinkedList + HashSet)
 LinkedHashSet is using LinkedList to maintain the order
+
+
 
 - TreeSet -->
 

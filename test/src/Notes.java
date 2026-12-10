@@ -14,7 +14,8 @@ alt + upArrow --> move selected lines upwards
 
 
 Alt + D --> Delete current Cursor line or Select Current line or Multiple-Line and Delete.(Inbuilt Ctrl + D)
-Alt + S --> Select current line to left end.
+Alt + S --> Select current line from end to start.
+Alt + E --> Select current line from start to end.
 
 alt + shit + downArrow --> copy above line/lines down
 

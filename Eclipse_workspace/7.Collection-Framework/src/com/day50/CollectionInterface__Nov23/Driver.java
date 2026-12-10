@@ -1,4 +1,4 @@
-package day50_Nov23.CollectionInterface;
+package com.day50.CollectionInterface__Nov23;
 
 
 import java.util.ArrayList;

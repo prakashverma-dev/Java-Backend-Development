@@ -1,10 +1,12 @@
-package day59_Dec08.TreeSet;
+package com.day59.TreeSet_Dec08;
 
 import java.util.Set;
 import java.util.TreeSet;
 /*
+ We started with -
+ Treeset --> For uniqueness elements in sorting order manner
  
- Treeset --> for sorting with Uniqueness elements we use -
+ for sorting with Uniqueness elements we use -
  
 ex: sorting by height
 tallest(7ft), intermidiates(6ft), smaller(5ft)
@@ -55,12 +57,12 @@ public class Driver {
 
 	public static void main(String[] args) {
 		
-		Product p1 = new Product("iphone18", "electronic");
-		Product p2 = new Product("iphone18", "electronic");
-		Product p6 = new Product("zyro", "electronic");
-		Product p3 = new Product("iphone18", "electronic");
-		Product p4 = new Product("samsung20", "electronic");
-		Product p5 = new Product("lgPhone23", "electronic");
+		Product p1 = new Product("iphone18", "electronic", 79000.00f);
+		Product p2 = new Product("iphone18", "aelectronic", 79000.00f);
+		Product p6 = new Product("zyro", "electronic", 40000.00f);
+		Product p3 = new Product("iphone18", "electronic", 79000.00f);
+		Product p4 = new Product("samsung20", "electronic", 49000.00f);
+		Product p5 = new Product("lgPhone23", "electronic", 39000.00f);
 		
 		// I will create set of Products -
 		Set<Product> products = new TreeSet<Product>(); // TreeSet DataStructure compares the all Objects of Product Class. So it will throw error as 'Class Cast Exception'. 
