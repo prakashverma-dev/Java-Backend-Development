@@ -55,7 +55,8 @@ import java.util.ArrayList;
  
  .add(<element>) --> To add an element to end of ArrayList.
  
- another overloaded method of add(<index> , <element>) --> Add an element to a particular index in between or anywhere by referring the index, Here after adding, all right side elements along with that index element will get shifted to right side in order to maintain the contiguous memory allocation.
+ .add(<index> , <element>) --> another overloaded method of add() --> Add/INSERT an element to a particular index in between or anywhere by referring the index, Here after adding, all right side elements along with that index element will get shifted to right side in order to maintain the contiguous memory allocation.
+ 
  
  .remove(<index>) --> Remove an element from ArrayList from that index and all elements towards right side of that index get shifted to left side.
  

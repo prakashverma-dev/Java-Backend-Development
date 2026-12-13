@@ -18,10 +18,27 @@ package com.P05.Methods_Defination;
  
  
  
+ # Can we overload final method in java ?
+ 
+ yes we can overload -
  
  
+ public final void m1(){
+ 
+ }
  
  
+ public final void m1(String s){
+ 
+ }
+ 
+ Note : Both are final method, so "YES" we can overload the final method in java but REMEMBER, We canot override the 'final method' once it defined, it will throw the compile time error.
+ 
+ 
+ Note : there is not conditon, static can be overload, private can be overloade, final can be overloaded.
+ 
+ 
+ Q. Name a class which is final in Java ?
  
  */
 public class Driver01_Start {
