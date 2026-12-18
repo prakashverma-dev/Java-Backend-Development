@@ -36,7 +36,7 @@ Q1. Can you explain internal working of hashMap?
 Q2. How does HashMap works?
 Q3. How does HashMap put() method works?
 Q4. How does get() method works in HashMap ?
-
+Q. set.add() return bolean type --> when true or false ?
 
 
 Q4. Answer : -

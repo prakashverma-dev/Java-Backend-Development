@@ -8,7 +8,7 @@ package com.kodewala.day24_String_newKeyword;
  * 
  * a) using String literals : whatever we write in double quotes i.e String Literal always go to SCP except one or two condition.
  * 
- * 			String s = "hello";anything  --> string literal objects.
+ * 			String s = "hello";  "anything"  --> string literal objects.
  * 
  * Any String Object created using 'String Literal' always stores in SCP(String Constant Pool) dedicated space in Heap Memory.
  * We use == to check the address or reference of two String Objects. If two string objects points to same reference then == results true and if points to two difference reference in SCP, results to false.
