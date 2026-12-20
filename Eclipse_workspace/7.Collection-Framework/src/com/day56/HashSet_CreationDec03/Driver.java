@@ -43,13 +43,16 @@ Now you can use methods like add(), contains(), and remove() to manage your coll
  
  Here, Load Factor(LF) : It is bydefault as 0.75 value means 75% of Capacity. Load Factor is a value which is used to calculate the ThreeShold value for the current HashSet.  Hence, ThreeShold will be = 75% * 16 = 12
  		Load Factor is 0.75 to serve the better available space for hashSet and avoid the hash Collision.
+	
+		  
 
   		Initial Capacity : The default capacity is 16 for HashSet or Set unless we didnt add our custom capacity. 
  	
  		Threshold(TH) : It get calculated based on Load Factor, default 0.75 LF.
- 		 TH = LF * Capacity = 0.75 * 16 = 12 
- 
- 
+ 		 				TH = LF * Capacity = 0.75 * 16 = 12 
+ 					    To Optimize the space efficiently for hashSet we keep 75% as Threesold.
+ 					    
+ 					    
  Note : In Set or HashSet, The capacity get doubled with previous capacity, once it hit the thresold value.
  
  	
@@ -122,13 +125,16 @@ We can call Re-hashing as Re-indexing calculation for all the elements coz of Re
 
 
 
-
-
-
  
  # Threshold is automatically calculated as -
  
   Threshold Value = capacity * loadFactor
+  
+  
+  Note : Default capacity starts from 2^4 i.e 16 and increase the capacity as per mentioned custom capacity in the nearest next power of 2^5=32 and 2^6=64 and 2^7=128 so one.
+  
+   Power of two rule: Java automatically rounds your initialCapacity up to the nearest power of two (e.g., passing 20 results in an actual capacity of 32 which is next power of 2 from previous capacity ie 2^5 = 32).
+     
   
   i. How To Set Custom Initial Capacity and Load Factor : Use the HashSet(int initialCapacity, float loadFactor) constructor to define the exact threshold you want before the set triggers a rehash results re-indexing and resizing -
  
@@ -138,11 +144,7 @@ We can call Re-hashing as Re-indexing calculation for all the elements coz of Re
  
  Default behavior: By default, HashSet starts with a capacity of 16 and a load factor of 0.75. Once you add more than 12 elements (16 * 0.75), it doubles its internal array size and rehashes all elements.
  
- Power of two rule: Java automatically rounds your initialCapacity up to the nearest power of two (e.g., passing 20 results in an actual capacity of 32).
- 
- 
- 
- 
+
  
  
  
@@ -187,7 +189,7 @@ public class Driver {
 		
 		myset.add("BLR17"); 
 		 
-		
+		System.out.println(myset);
 		
 		// Making Load Fact : 1 --> Means Thresold value will be same as Capacity hence for 16 capacity , 16 will be thresold..so When hashSet hit its full capacity then its get doubled. Which is not recomended by HashSet. Best PRactice to keep it as 0.75 to avoid more collision.
 		

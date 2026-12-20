@@ -6,61 +6,71 @@ import java.util.Set;
 import java.util.TreeSet;
 
 /*
- * 
+ 
+ 
  Set :-
  
-- HashSet --> Unique and Unordered(coz to get O(1) time complexity as unordered so randomly we get the the item rather dependent upon  the previous and next location)
+- HashSet --> Unique and Unordered(coz to get O(1) time complexity as unordered so randomly we get the the item rather dependent upon the previous and next location like In LinkedList)
 
-- LinkedListHashSet -->
+- LinkedListHashSet --> Requirement : TO store unique element and maintain order of Insertion Order, we use LinkedHashSet Class 
 
-Requirement : TO store unique element and maintain order of Insertion Order, we use LinkedHashSet Class -
+A LinkedHashSet is backed by a LinkedHashMap Internally (which extends HashMap) to store elements. When we perform the mylinkedHashSet.add("BLR"); It calls internally put() method to insert i.e mylinkedHashSet.put("BLR", "PRESENT");
 
-All functionality will be same.(LinkedList + HashSet)
-LinkedHashSet is using LinkedList to maintain the order
+A LinkedHashSet is quite similar to HashSet but LinkedHashSet uses doubly LinkedList across all bucket index entries to remember the order of insertion of all elements.
 
+As LinkedHashSet using Doubly LinkedList for all bucket index with one node initially, The Insertion Order in which it get inserted has maintained in LinkedHashSet.
 
+The First Node of Each Doubly LinkedList/Entry Node holds two separate sets of links: horizontal chain vs vertical chain -
 
-- TreeSet -->
-
-Requirement : What if I want to sort an elements.
-
-Here is not Hashing, so no role of HashCode.
-
-Time Complexity of TreeSet is O(LogN).
-
-To maintain the Sort Order (Alphabetically), we will use TreeSet class.
-
-TreeSet doesnot allow null, It gives exception.
-
-How TreeSet Works :-
-
-Interface --> Comparable --> compareTo() method does it job to compare two strings  --> It compares the first string with next string if small prev gives -1 and if large +1.
-
-A > B --> -1
-B > A --> +1
-A = B --> 0
-
-A is prev value
-B is next value
+• before and after: Connects elements across different buckets index in the exact order you inserted them (called as horizontal chain : when new bucket index get added in the main row i.e each new element to maintain the insertion order).
+• next: Connects elements that collided in the same bucket (called as vertical chain : when node get increases from one to two and more coz of HAsh Collison. ).
 
 
+Note :  Internally, LinkedHashSet elements still places elements into buckets at random indexes based on their hash code, just like a standard HashSet works but here Doubly LinkedList used for each Bucket index to track the previous element and next element location by refering to their pointer variables.
 
-500 elements are There. Need to find an element -->
+Interally, An Element do land at random bucket index in the internal table array, and the doubly-linked list connects across those buckets.
 
-Tree Set --> O(Log N) --> 250 element needs to scan
-Hash Set --> O(1) --> 1 element needs to scal --> Fast
+ 
+LinkedHashSet is using Doubly LinkedList to maintain the order of insertion.(LinkedList + HashSet)
 
 
-Q. What will happen when we will add the custom Object to TreeSet ?
+All Fundamental of HashSet will remain same -
+> Hash Collision Concept
+> Bucket Index Calculation
+> Randomness stores data Remain Same coz bucket index calculation, But it will be in Order coz of Doubly LinkedList maintain it.
+> Time Complexity to search an Element will remain same i.e O(1) without Hash Collision.
+> Capacity Size Remain Same 16 etc.
+> Treeify and Un-Treeify Features
+> Re-Hashing Calculation Remain Same
+> ThreeShold remain Same
+
+>Just another Doubly linkedList instead of Singly LinkedList to remember the insertion Order.
 
 
 
-Note : Whenever 'HASH' word comes --> All below functionality will be same -
+#How LinkedHashSet Works Under the Hood : It uses two structures working together -
 
-HashSet
-LinkedHashSet
-HashMap
-LinkedHashMap
+1. The Hash Table (Random-looking Bucket Index Placement):
+
+	• When you add an element, Java calculates its hashCode(), applies a bit-spreading function, and determines a bucket index ((n - 1) & hash).
+	• Because hash codes are distributed to avoid collisions, elements end up scattered across different bucket indices in the underlying array—not sequentially at index 0, 1, 2....interally.
+	
+2. The Doubly-Linked List (Insertion Order how maintained and stores data):
+
+	• Every node stored in those buckets has two extra pointers: before and after.
+	• When a new element is placed into a random bucket, its before pointer links to the previously added element, and the previous element's after pointer links to the new one.
+
+
+
+# What Happens When You Iterate in HashSet and LinkedHashSet ?
+
+• In a HashSet: Iteration scans the internal bucket array from index 0 to the end, returning elements in whatever seemingly random bucket order they landed in.
+
+• In a LinkedHashSet: Iteration ignores the array index order completely. Instead, it starts at the head node (the first element inserted) and follows the after pointers one by one, giving you predictable insertion order with O(1) lookup speed.
+
+
+
+
 
 
  */
@@ -70,22 +80,30 @@ public class Driver {
 
 	public static void main(String[] args) {
 		
-		Set<String> myset = new LinkedHashSet<String>();
+		Set<String> mylinkedHashSet = new LinkedHashSet<String>(8);
 		
-		myset.add("PUNE1");
-		myset.add("PUNE2");
-		myset.add("PUNE3");
-		myset.add("PUNE4");
-		myset.add("PUNE5");
-		myset.add("PUNE6");
-		myset.add("PUNE7");
-		myset.add("PUNE8");
+		mylinkedHashSet.add("PUNE1");
+		mylinkedHashSet.add("PUNE2");
+		mylinkedHashSet.add("PUNE2"); // Duplicates Not Allowed
+		mylinkedHashSet.add("PUNE3");
+		mylinkedHashSet.add("PUNE4");
+		mylinkedHashSet.add("PUNE5");
+		mylinkedHashSet.add("PUNE6");
+		mylinkedHashSet.add("PUNE7");
+		mylinkedHashSet.add("PUNE8");
 		
-		System.out.println(myset);
+		System.out.println(mylinkedHashSet); // [PUNE1, PUNE2, PUNE3, PUNE4, PUNE5, PUNE6, PUNE7, PUNE8]
 		
-		int index = 0;
-		for (String item : myset) {
-		    System.out.println(index + ": " + item);
+		// Loop Through a LinkedHashSet - Since Set Interface doesnot have .get() method so we canot get element with its actually index, though we can loop through direct element using for-each loop - 
+
+		//Since, Set Interface doesnot have indexing, but still we want to print index (NOT ACTUAL INDEX) Though its not internal index -
+		int index = 0; 
+		
+		for (String element : mylinkedHashSet) {
+			
+		    System.out.println("Item : "+ element);
+		    
+		    System.out.println("Index : "+ index);
 		    index++;
 		}
 
@@ -93,40 +111,4 @@ public class Driver {
 
 }
 
-//TreeSet Example -
-class Driver1 {
-	
-	public static void main(String[] args) {
-		
-		Set<String> myset = new TreeSet<String>();
-		// O(logN) Time Complexity for TreeSet. coz for 10 inputs output increase once.
-		
-		myset.add("XYZ");
-		myset.add("BLR");
-		myset.add("DEL");
-		myset.add("PUN");
-		myset.add("CH");
-		myset.add("ABC");
-		myset.add("ABCD");
-		myset.add("HYD");
-		
-		//compareTo() method --> 0 --> Duplicates
-		//Zero --> same
-		myset.add("Bangalore");
-		myset.add("Bangalore");
-		
-		//compareTo() method --> -ve 
-		// -ve --> First one is smaller
-		myset.add("Bangalore");
-		myset.add("Bang");
-		
-		//compareTo() method --> +ve 
-		// +ve --> First one is larger
-		myset.add("Bangalore");
-		myset.add("Bangalorea");
-		
-		System.out.println(myset);
-		
-	}
-	
-}
+

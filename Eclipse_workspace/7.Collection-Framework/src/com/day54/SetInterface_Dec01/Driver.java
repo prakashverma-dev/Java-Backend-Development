@@ -45,8 +45,9 @@ Access by index				No index-based access
 
 
 # Qualities of HashSet : i. It doesn't allow any duplicates.
-						ii. It does not maintain any Order of insertion i.e Unordered in Nature.
-					   iii. It could allow only one 'null' element to insert coz duplicate not allowed and second null get discarded.
+						ii. It has O(1) time Complexity in searching an element coz HashSet is unordered.
+					   iii. It does not maintain any Order of insertion i.e Unordered in Nature.
+					    iv. It could allow only one 'null' element to insert coz duplicate not allowed and second null get discarded.
 					   
 
 
