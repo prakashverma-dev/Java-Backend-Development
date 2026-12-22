@@ -68,8 +68,65 @@ Here, N = Capacity of the bucket.
  Hash Collision Condition : When JVM wrongly gives same hashCode for two different objects, then two objects will seat in same buket index.
  
  
+ 
+ #3 Practical Getting 'Same Bucket Index' for Two Different Objects : -
+ 
+ # For "PUN" at capacity 128 :- 104 bucket index 
+ 
+ Step-by-Step Three Step Calculation -
 
-  
+1. "PUN".hashCode(): hash = 79593
+2. Spread Hash : hash ^ (hash >>> 16) = (79593 ^ (79593 >>> 16)) = 79592
+3. Bucket Index  = (79592 & (cap - 1) = 79592 & 127 = 104 Index
+
+
+# For "Pun" at capacity 128, bucket index is also 104, meaning it collides directly with "PUN" -
+
+Step-by-Step Three Step Calculation -
+
+1. "Pun".hashCode(): hash = 80617.
+2. Spread Hash :  hash ^ (hash >>> 16) = (80617 ^ (80617 >>> 16)) = 80616.
+3. Bucket Index = (79592 & (cap - 1) = 80616 & 127 = 104 Index
+ 
+
+
+
+When "PUN" and "Pun" both land in bucket 104, Java's HashSet ( internal HashMap) resolves the collision by chaining them into a singly linked list at that bucket index, upgrading to a red-black tree only if the bucket becomes heavily crowded over more than 8-HashCollsion.
+
+
+Step-by-Step Insertion Flow : -
+
+1. First Insertion ("PUN"):
+
+	• Java calculates bucket index 104.
+	• Bucket 104 is empty (null), so Java creates a new Node containing "PUN" (with next = null) and places it directly at table[104].
+	
+	
+2. Second Insertion ("Pun"):
+
+	• Java calculates bucket index 104 and sees that table[104] i.e bucket index 104 is already occupied by "PUN".
+	• Hash Check: Java compares the spread hashes (79592 == 80616). Because they do not match, Java knows immediately they are different keys without even calling .equals().
+	• Traversal & Linking: Java moves to the next pointer of "PUN". Since it is null, Java attaches "Pun" as the second node in the chain:
+	
+	
+	• (Note: If the spread hashes had been equal, Java would call "PUN".equals("Pun") to confirm whether it is a duplicate to ignore or a distinct key to append.) 
+
+
+
+
+
+
+## When It Becomes a Red-Black Tree ("Treeification") :-
+
+A linked list slows lookups down from O(1) to O(n) if too many keys collide in the same bucket. To prevent this, Java 8+ converts the bucket's linked list into a balanced Red-Black Tree (\(O(\log n)\) lookup) when both conditions are met:-
+
+• Bucket Threshold (TREEIFY_THRESHOLD = 8): At least 8 nodes collide in the same bucket (meaning the 9th colliding entry triggers conversion).
+
+• Table Capacity (MIN_TREEIFY_CAPACITY = 64): The overall HashMap table has a capacity of at least 64. Because your table capacity is 128, a collision chain of 9 items in bucket 104 would immediately treeify rather than resize the table.
+
+
+
+
  */
 
 public class IndexDeciding {
@@ -109,20 +166,42 @@ public class IndexDeciding {
 		String city2 = "CH";
 		
 		int hash = city2.hashCode();
-		int spreadhash1 = hash ^ (hash >>> 16);
+		int spreadhash1 = hash ^ (hash >>> 16); // 16 is fixed
 		
 		//Now final index -
 		int desireIndex = spreadhash1 & 127 ;
 		System.out.println(desireIndex); //101 position
 		
+
+	}
+
+}
+
+
+class HashCollison {
+
+	public static void main(String[] args) {
 		
-		// Let' calculate the Bucket Index For "PUN" -
-		 int hashcodee = "Pun".hashCode();
-		 int desiredIndex = ( hashcodee ^ (hashcodee >>> 16))  & (128 - 1) ;
-		 System.out.println(desiredIndex); // 104 index
+		// Let's calculate the Bucket Index For "PUN" for 128 Capacity -
+		
+		 int hash = "PUN".hashCode(); // 79593  -> STEP1
+		 int spreadHash = ( hash ^ (hash >>> 16)); // 79592  -> STEP2 
+		 int desiredBucketIndex =  spreadHash & (128 - 1); // 104  -> STEP3
+		 
+		 System.out.println(desiredBucketIndex); // 104 index
 
-		// For "Pun" the Bucket Index is also 14 that is collided.
+		 // Let's calculate the Bucket Index For "Pun" for 128 Capacity -
+		 int hash1 = "PUN".hashCode(); // 79593  -> STEP1
+		 int spreadHash1 = ( hash1 ^ (hash1 >>> 16)); // 79592  -> STEP2 
+		 int desiredBucketIndex1 =  spreadHash1 & (128 - 1); // 104  -> STEP3
+		 
+		 System.out.println(desiredBucketIndex1); // 104 index
+		 
+	
 
+		//Note : For "Pun" the Bucket Index is also 104 index, that is collided with "PUNE".
+		
+		
 
 	}
 

@@ -146,8 +146,23 @@ When you type sysp and hit Ctrl + Space, Eclipse will automatically drop the tem
 
 
 
+sysout --> General Printing Output
+
+sout / pValue  --> Standard print output with value
+pStatement --> Print with dummy string 'Statement'
+
+pStatementValue -> print a variable with same statement name
+
+svprint --< print a variable with custom statement name
+mvprint --> print two custom string statement of Variables with two its value
 
 
+ # Shift + delete = complete Row Delete
+   Shift + home = select line to the left of the cursor
+   Shift + end = select line to the right of the cursor
+   
+   alt + backspace = delete complete line from current cursor to the left
+   alt + delete = delete complete line from current cursor to the right
 
 
 #5. How data stored in Java : - 

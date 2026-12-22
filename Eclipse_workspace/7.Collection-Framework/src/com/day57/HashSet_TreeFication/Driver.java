@@ -12,7 +12,7 @@ Note : We are manually forcing the same hashCode for all the Object inserted to 
  
  
  
- # Treeify/Treefication Feature :-
+ # Treeify/Treefication Feature :- a singly linked list at that bucket index, upgrading to a Red-Black Tree.
  
  When hash Collision at some particular index occures more than 8-times, the Singly LinkedList at that bucket index get coverted to Balanced Tree, with minimum capacity provided to HashSet is 64 or more; below 64 It won't get convert to Balanced Tree, this feature introduced in JAVA8, it called as Treeify or Treefication. 
  
@@ -45,11 +45,14 @@ Note : We are manually forcing the same hashCode for all the Object inserted to 
  
  When some structural changes happen then Un-TreeFication happen in real-time.
 
+Q. Why During UnTreefication why to reduce below 6 elements rather 8 for Transition of Balacned Tree to Singly LinkedList ?
 
+ In UnTreeFication, why it should reduce below 6 to get convert back not below 8 coz If we keep 8 then there would a lot transition for LinkedList to Tree or Tree to LinkedList, so to keep sufficient transition during UTreefication; Otherwise, Switching happen too fast. 
 
 	
-
-
+	
+Note : Here, Above Balanced tree is Red Black Tree.  
+	
  */
 
 

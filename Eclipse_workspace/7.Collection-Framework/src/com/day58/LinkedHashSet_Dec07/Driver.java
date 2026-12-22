@@ -70,8 +70,10 @@ All Fundamental of HashSet will remain same -
 
 
 
+Note : In Doubly LinkedList, three are three slots or parts mainly, when -
 
-
+[prev ][data ] [next ]   --> [null] [data][next]  --> called as HEAD NODE/FIRST Node, when prev pointer address points to null. 
+						  	 [prev] [data][null]  --> called as TAIL NODE/LAST Node, when next pointer address points to null.
 
  */
 

@@ -9,36 +9,41 @@ TreeSet --> Requirement : What if I want to store elements in sorted Order(ascen
 
 It is internally backed by TreeMap. when we perform set.add("BLR") --> set.put("BLR", "PRESENT");
 
-TreeSet Class implements the 'Set' Interface.
+A TreeSet is a Set Interface Implementation i.e TreeSet Class implements the 'Set' Interface.
 
+TreeSet uses Red-Black Tree(a self-balancing Binary Search Tree) to store elements internally which carries four things in a node -
 
-TreeSet Provides Sorting but No Hashing of elements.
+  color, left node, data/key, right node ; Here color is the color of the node.
 
-Note : Here is not Hashing, so no role of hashCode() method.
+Treeset uses Red-Black Tree to achieve the O(Log N) time complexity for insertion, deletion and Lookup i.e searching element in the TreeSet.
 
-TreeSet maintain the uniqueness i.e No duplicacy element with O(Log N) Time Complexity.
+TreeSet doesnot uses any hashing Mechanism to Sort Elements in ascending order, It uses the compareTo() method to sort elements in nature order.
+ 
+TreeSet provides the uniqueness i.e No duplicacy element and inserted element get sorted automatically in ascending order.
+
 TreeSet doesn't allow any 'null' value, It will throw an Exception as 'Null Pointer Exception'.
 
-Time Complexity of TreeSet is O(LogN) coz it uses the Balaced Tree to store elements and sort it.
 
+Note : TreeSet doesnot have any Capacity and No Hashing Concept, so no role of hashCode() method.
 
 
 TreeSet keeps its elements sorted automatically bydefault in ascending order for numbers and Alphabetically(as It compares the ASCII value, 65 is the ASCII value fo A).
 
 
 
-TreeSet is a collection that stores unique elements in sorted order.
-
-TreeSet doesnot have any Capacity and No Hashing.
-
-
 treeSet.add("BLR") --> It adds the elements with natural sorting with O(LogN) time Complexity also same for Loop up and getting an element from TreeSet.
 
 
-# How TreeSet Works To Sort Elements Internally without using hashing :-
 
-There is Interface called 'Comparable', It has compareTo() method which has to be implemented by those classes who will use it via implements.
 
+
+
+# How TreeSet Works To Sort Elements Internally without using hashing Mechanism :- TreeMap uses natural ordering(by using Comparable Interface) and custom Ordering(By using Comparator Interface ) to keep keys or data sorted -
+
+'Comparable' Interface :  It has compareTo() method which has to be implemented by those classes who will use it via implements.
+						  ByDefault Integer, String Classes defined the compareTo() method in the class by extending the 'Comparable' Interface.
+						  
+'Comparator' Interface : It has compare() method
 
 compareTo() method compare two strings  --> It compares the first string with next string if small prev, It gives -1 and if large prev gives +1 and if both equal gives 0.  
 
@@ -54,13 +59,15 @@ B is next value
 compareTo() method has int return Type.
 
 
+# Time Complexity Ananlysis of HashSet and TreeSet : -
+
+Ex: Suppose, 500 elements are There. Need to Add an element or search an element  -->
+
+Tree Set --> O(Log N) --> Among 500 elements, 250 element needs to scan --> Slow --> Logarithmic Time Complexity.
+Hash Set --> O(1) --> Among, only 1 element needs to scan --> Fast --> constant Time Complexity
 
 
-500 elements are There. Need to find an element -->
-
-Tree Set --> O(Log N) --> 250 element needs to scan
-Hash Set --> O(1) --> 1 element needs to scal --> Fast
-
+Assumming, There is likely not all Hash Collision, in case of HashSet, else Time Complexity would be O(N).
 
 
 
@@ -91,18 +98,45 @@ For These four classes, All Core Functionality will be same.
  
  Q. What will happen when we will add the custom Object to TreeSet ?
 
+
+// In TreeSet, Each elements or Objects adds how the Data get sorted and unique in elements coz TreeSet does internally comparision of each Object with next Object and perform the sorting here by returning either 0 or +ve or -ve value.
+
+//If zero --> Duplicate emeplement --> Discard
+//If -ve --> No Need to swap Elements--> increase counter
+//If +ve --> Need to swap eleemnts --> 
+
+
+Red Black Tree(RBT)
+Balanced Tree
+
+
+
+Note :  Java does not have a general-purpose Tree class in its standard collections framework, though it provides specialized tree-backed collections and UI tree classes -
+
  
+Tree-Backed Collections (java.util) : If you need sorted data, fast lookups, or priority ordering, Java includes built-in collections powered by trees under the hood :-
+
+• TreeMap. Implements a self-balancing Red-Black tree to store key-value pairs sorted by key, guaranteeing (O(log n)) time for basic operations.
+
+• TreeSet. Stores unique elements in sorted order using a TreeMap internally.
+
+• PriorityQueue. Implements a binary heap (a complete binary tree) to keep the smallest or largest element at the head.
+• ConcurrentSkipListMap / ConcurrentSkipListSet. Thread-safe sorted collections (technically skip lists rather than trees, though they offer similar (O(log n)) sorted operations).
+(Note: While TreeMap and TreeSet use trees internally, they hide the node structure—you cannot traverse parent/child pointers directly.)
+
+
+
  */
 public class Driver {
 	
 	public static void main(String[] args) {
 		
-		
-		Set<Integer> mynum = new TreeSet<Integer>();
+		// TreeSet for Integer Data -
+		Set<Integer> mynum = new TreeSet<Integer>(); // Uses Red-Black Tree Internally which is backed by TreeMap.
 		
 		mynum.add(12);
 		mynum.add(4);
-		mynum.add(4);
+		mynum.add(4); // Duplicates
 		mynum.add(9);
 		mynum.add(10);
 		mynum.add(1);
@@ -111,6 +145,8 @@ public class Driver {
 
 		System.out.println(mynum);
 		
+		
+		// TreeSet for String Data -
 		Set<String> myset = new TreeSet<String>();//  O(logN) Time Complexity for TreeSet. coz Searching space get reduced to 50% down each step.
 		
 		myset.add("XYZ");
@@ -146,3 +182,5 @@ public class Driver {
 	}
 
 }
+
+
