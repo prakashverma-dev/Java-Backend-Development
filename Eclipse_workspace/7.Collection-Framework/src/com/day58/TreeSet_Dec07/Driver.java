@@ -41,13 +41,25 @@ treeSet.add("BLR") --> It adds the elements with natural sorting with O(LogN) ti
 # How TreeSet Works To Sort Elements Internally without using hashing Mechanism :- TreeMap uses natural ordering(by using Comparable Interface) and custom Ordering(By using Comparator Interface ) to keep keys or data sorted -
 
 'Comparable' Interface :  It has compareTo() method which has to be implemented by those classes who will use it via implements.
-						  ByDefault Integer, String Classes defined the compareTo() method in the class by extending the 'Comparable' Interface.
+
+'Comparator' Interface : It has compare() method.
+
+
+Note : ByDefault Integer, String Classes defined the compareTo() method in the class by extending the 'Comparable' Interface.
 						  
-'Comparator' Interface : It has compare() method
+
+
+
 
 compareTo() method compare two strings  --> It compares the first string with next string if small prev, It gives -1 and if large prev gives +1 and if both equal gives 0.  
 
+Note : String Class and Integer Class already implemented compareTo() method, so object of these classes could be easily comparable. But In Case of Custom Class, we need to define the compareTo() method by implements the Comparable Interface to that custom Class. 
 
+If a Class is Not implements the 'Comparable Interface', then the object of that classs can not be comparable.
+
+ 
+ 
+ 
 A < B --> -1  ; A small and B LArger
 A > B --> +1 ;  A larger and B small
 A = B --> 0 ; Both same
@@ -57,6 +69,79 @@ B is next value
 
 
 compareTo() method has int return Type.
+
+
+
+# Example : How these elements get stores in TreeSet and do the sorting operation using CompareTo() method internally ?
+ 12, 4, 4, 9, 10,1,0,23 
+
+Answer : Firstly we will draw the Self-balancing Binary Seach Tree which is Red-Black Tree for these numbers, When we constructing the Red-Black tree we used compareTo() method to compare new Node value with existing Node -
+
+
+TreeSet uses a self-balancing binary search tree (Red-Black Tree) and calls compareTo() on each new element against existing nodes from the root down to sort in ascending order and reject duplicates.
+
+When newElement.compareTo(existingNode) runs for Integer values, it returns:
+
+• Negative value : Move left (new element is smaller).
+• Positive Value : Move right (new element is larger).
+• Zero : Duplicate found — stop and ignore the new element.
+
+
+# Step-by-Step Insertion Trace (12, 4, 4, 9, 10, 1, 0, 23) -
+
+1. Insert 12
+	• The TreeSet is empty, so no compareTo() call is needed.
+	• Action: 12 becomes the root node.
+	• Current Set: [12]
+	
+2. Insert 4
+	• 4.compareTo(12) \(\rightarrow \) -1 (negative).
+	• Action: Move left of 12. Since the left child is empty, insert 4 as the left child of 12.
+	• Current Set: [4, 12]
+	
+3. Insert 4 (Duplicate)
+	• 4.compareTo(12) \(\rightarrow \) -1 (move left to 4).
+	• 4.compareTo(4) \(\rightarrow \) 0 (equal).
+	• Action: Because compareTo() returned 0, TreeSet treats it as a duplicate and discards it.
+	• Current Set: [4, 12]
+	
+4. Insert 9
+	• 9.compareTo(12) \(\rightarrow \) -1 (move left to 4).
+	• 9.compareTo(4) \(\rightarrow \) +1 (move right of 4).
+	• Action: Insert 9 as the right child of 4. (Note: Behind the scenes, the Red-Black Tree performs a rotation here so 9 becomes the new root with 4 on its left and 12 on its right to keep the tree balanced.)
+	• Current Set: [4, 9, 12]
+	
+5. Insert 10
+	• 10.compareTo(9) \(\rightarrow \) +1 (move right to 12).
+	• 10.compareTo(12) \(\rightarrow \) -1 (move left of 12).
+	• Action: Insert 10 as the left child of 12.
+	• Current Set: [4, 9, 10, 12]
+	
+6. Insert 1
+	• 1.compareTo(9) \(\rightarrow \) -1 (move left to 4).
+	• 1.compareTo(4) \(\rightarrow \) -1 (move left of 4).
+	• Action: Insert 1 as the left child of 4.
+	• Current Set: [1, 4, 9, 10, 12]
+	
+7. Insert 0
+	• 0.compareTo(9) \(\rightarrow \) -1 (move left to 4).
+	• 0.compareTo(4) \(\rightarrow \) -1 (move left to 1).
+	• 0.compareTo(1) \(\rightarrow \) -1 (move left of 1).
+	• Action: Insert 0 as the left child of 1 (triggers a local Red-Black rotation around 4, 1, and 0).
+	• Current Set: [0, 1, 4, 9, 10, 12]
+	
+8. Insert 23
+	• 23.compareTo(9) \(\rightarrow \) +1 (move right to 12).
+	• 23.compareTo(12) \(\rightarrow \) +1 (move right of 12).
+	• Action: Insert 23 as the right child of 12.
+	• Current Set: [0, 1, 4, 9, 10, 12, 23]
+
+Final Result
+
+When you iterate over the TreeSet, it performs an in-order traversal (Left --> Root --> Right) -
+Outputting: ✅ [0, 1, 4, 9, 10, 12, 23]
+
+
 
 
 # Time Complexity Ananlysis of HashSet and TreeSet : -
@@ -102,12 +187,17 @@ For These four classes, All Core Functionality will be same.
 // In TreeSet, Each elements or Objects adds how the Data get sorted and unique in elements coz TreeSet does internally comparision of each Object with next Object and perform the sorting here by returning either 0 or +ve or -ve value.
 
 //If zero --> Duplicate emeplement --> Discard
-//If -ve --> No Need to swap Elements--> increase counter
-//If +ve --> Need to swap eleemnts --> 
+//If -ve --> Move Element to Left Side of Current Node
+//If +ve --> Move Element to Right Side of Current Node
 
 
 Red Black Tree(RBT)
 Balanced Tree
+
+
+
+
+
 
 
 
@@ -168,12 +258,12 @@ public class Driver {
 		myset.add("Bangalore");
 		
 		//compareTo() method --> -ve 
-		// -ve --> First one is smaller(What we need)
+		// -ve --> First one is smaller(What we need i.e sorted)
 		myset.add("Bangalore");
 		myset.add("Bang");
 		
 		//compareTo() method --> +ve 
-		// +ve --> First one is larger
+		// +ve --> First one is larger( not sorted)
 		myset.add("Bangalore");
 		myset.add("Bangalorea");
 		

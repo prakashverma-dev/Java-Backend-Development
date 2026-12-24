@@ -25,6 +25,12 @@ Key Advantages
  Q. whats the difference between compare() and compareTo() method ? will they same ?
  
  compare() and compareTo() are not the same, though both are used in Java to compare objects and sort objects based on comparison of objects.
+ 
+ 
+ Q. What is difference between Arrays.asList() and ArrayList() ?
+ Arrays.asList() : To Define the List with Array elements, so size woould be fixed and can apply the List methods to work with this.
+ 
+ 
  */
 public class Driver {
 

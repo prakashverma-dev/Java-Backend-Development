@@ -1,6 +1,8 @@
-package com.day68.StreamAPI_Dec18;
+package com.day68.StreamAPI_Dec22;
+
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -52,27 +54,36 @@ import java.util.stream.Stream;
   
   10 elements --> filter() --> 2 elements
   
+ # Stream API Processing go through two Operation Phases : - 
   
-  
-  # Intermediate Operation :- It gives another stream Object, we can further chain it and apply some more operation. ex: stream.map(), stream.filter(), stream.sort()
+  a) Intermediate Operation :- It gives another stream Object, we can further chain it and apply some more operation. ex: stream.map(), stream.filter(), stream.sort()
 
-It takes stream as input and apply processing logic and return another streams.
+It takes stream as input and apply processing logic and return another streams as output.
 		
   
   streamObject ---> map() --> streamObject
   streamObject ---> filter() --> streamObject
+  so on..
+  
+Intermediate Operation can be called multiple times.
+Intermediate Operation is lazy in nature.
+It is chain of the Stream Processing.
+
+'lazy'  : It is always implemented to improve the perfromance
  
 It can have n-no of operarion in between, called as chaining.
  
- # Terminal Operation : It will terminate the stream, In one pipe line there woiuld
+ b) Terminal Operation : It will terminate the stream, In one pipe line there woiuld one termianl operation.
  
  
  streamObject ---> collect() --> result output
  
  It takes streamObject as input and gives result as desired collection object.
- 		
+ 	
+ It wiill be called once.
+ 
 	
-		
+# Filter First Approach : It uses to improve the performance.
  
  
  */
@@ -106,7 +117,7 @@ public class Driver {
 		
 		
 		
-		// processing -> using STREAM API from JAVA 8 onwards 
+		// processing -> from JAVA 8 onwards, using STREAM API -
 		Stream<String> streams =  mylist.stream(); // converting collection object into stream Object to apply all stream logics/methods
 		
 		 System.out.println(streams);
@@ -124,6 +135,36 @@ public class Driver {
 		System.out.println(result);
 
 		
+	}
+
+}
+
+
+
+//Task2 : Find out the city name whose length is more than 7 -
+
+//Normal for-loop : it is not fast
+class Driver1 {
+
+	public static void main(String[] args) {
+		
+		List<String> cities = Arrays.asList("Bangalore", "Mumbai", "Hyderbad", "Ahemdabad", "Musore", "Chennai", "kolkata" 									);
+		
+		
+		
+		//Intermediate Operations : It gives another stream Object, we can further chain it and apply some more operation. ex: stream.map(), stream.filter(), stream.sort()
+		
+		// It takes stream as input and apply processing logic and return another streams.
+		
+		
+//		Note : 'find out' --> filter() method use 
+		
+				
+		List<String> output = cities.stream().filter(word -> word.length() > 7).collect(Collectors.toList());
+				
+		System.out.println(output);
+			
+
 	}
 
 }
